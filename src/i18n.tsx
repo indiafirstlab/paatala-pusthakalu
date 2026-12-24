@@ -53,8 +53,16 @@ const strings = {
     te: 'మీరు పంపిన సాహిత్యాన్ని సమీక్షించిన తర్వాత సైట్‌లో చేరుస్తాం. GitHub ఖాతా అవసరం లేదు.',
     en: 'Lyrics you send are reviewed before they go on the site. No GitHub account needed.',
   },
-  submitScript: { te: 'ఏ లిపిలో రాస్తున్నారు?', en: 'Which script are you writing in?' },
-  lyricsLabel: { te: 'సాహిత్యం', en: 'Lyrics' },
+  submitBothHint: {
+    te: 'తెలుగు లిపిలో, ఇంగ్లీష్ అక్షరాల్లో, లేదా రెండింటిలోనూ పంపవచ్చు. రెండూ కలిపి ఒకే సమర్పణగా వెళ్తాయి.',
+    en: 'Send them in Telugu script, in English letters, or both. Both go together as one submission.',
+  },
+  lyricsTeLabel: { te: 'తెలుగు లిపిలో సాహిత్యం', en: 'Lyrics in Telugu script' },
+  lyricsEnLabel: { te: 'ఇంగ్లీష్ అక్షరాల్లో సాహిత్యం', en: 'Lyrics in English letters' },
+  submitNoLyrics: {
+    te: 'కనీసం ఒక పెట్టెలో సాహిత్యం రాయండి.',
+    en: 'Write the lyrics in at least one of the boxes.',
+  },
   lyricsFormatHint: {
     te: 'భాగం పేరు [పల్లవి] లాగా చదరపు బ్రాకెట్లలో రాయండి. చరణాల మధ్య ఒక ఖాళీ వరుస వదలండి.',
     en: 'Write a section name in square brackets, like [Pallavi]. Leave a blank line between stanzas.',

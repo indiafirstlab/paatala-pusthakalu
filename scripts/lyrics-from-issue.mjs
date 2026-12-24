@@ -2,9 +2,10 @@
 /**
  * Run by .github/workflows/lyrics-submission.yml when a "[Lyrics]" issue is opened.
  * Reads the issue from the event payload (never from the shell), checks it, writes
- * public/lyrics/<lang>/<song-id>.txt and tells the workflow what to commit.
+ * public/lyrics/te/<song-id>.txt and/or public/lyrics/en/<song-id>.txt (one issue can
+ * carry both) and tells the workflow what to commit.
  *
- * Outputs (to $GITHUB_OUTPUT): error, file, branch, commit_message, pr_title, body_file
+ * Outputs (to $GITHUB_OUTPUT): error, files (space-separated), branch, commit_message, pr_title, body_file
  *
  * Try it locally:  GITHUB_EVENT_PATH=event.json node scripts/lyrics-from-issue.mjs
  */
@@ -43,40 +44,43 @@ if (result.error) {
   process.exit(0)
 }
 
-const { songId, lang, lyrics, name, source, song, film } = result
-const file = `public/lyrics/${lang}/${songId}.txt`
-const updating = existsSync(path.join(ROOT, file))
-await mkdir(path.dirname(path.join(ROOT, file)), { recursive: true })
-await writeFile(path.join(ROOT, file), lyrics)
+const { songId, lyrics, name, source, song, film } = result
+const LANG_NAME = { te: 'Telugu', en: 'English transliteration' }
+
+const written = []
+for (const [lang, text] of Object.entries(lyrics)) {
+  const file = `public/lyrics/${lang}/${songId}.txt`
+  const updating = existsSync(path.join(ROOT, file))
+  await mkdir(path.dirname(path.join(ROOT, file)), { recursive: true })
+  await writeFile(path.join(ROOT, file), text)
+  written.push({ lang, file, updating })
+}
 
 const songTitle = song.title.te ? `${song.title.en} (${song.title.te})` : song.title.en
 const filmTitle = `${film.title.en} (${film.year})`
-const langName = lang === 'te' ? 'Telugu' : 'English transliteration'
-const verb = updating ? 'Update' : 'Add'
+const langNames = written.map((w) => LANG_NAME[w.lang]).join(' and ')
+const verb = written.every((w) => w.updating) ? 'Update' : 'Add'
 
 const body = [
-  `${verb}s the ${langName} lyrics of **${songTitle}** from *${filmTitle}*.`,
+  `${verb}s the ${langNames} lyrics of **${songTitle}** from *${filmTitle}*.`,
   '',
-  `- File: \`${file}\``,
+  ...written.map((w) => `- File: \`${w.file}\`${w.updating ? ' (replaces the lyrics already on the site)' : ''}`),
   `- Sent by: ${name || 'someone who did not leave a name'} in #${issue.number}`,
   source ? `- Where the words come from: ${source.replace(/@/g, '@\u200b')}` : '- Where the words come from: not given',
-  updating ? '- This replaces the lyrics already on the site.' : null,
   '',
   'Before merging, check that the words are right and that they are in the public domain, written by the sender, or shared with permission.',
   '',
   `Closes #${issue.number}`,
-]
-  .filter((l) => l !== null)
-  .join('\n')
+].join('\n')
 
 const bodyFile = path.join(process.env.RUNNER_TEMP ?? tmpdir(), `lyrics-pr-${issue.number}.md`)
 await writeFile(bodyFile, body)
 
 await output({
   error: '',
-  file,
+  files: written.map((w) => w.file).join(' '),
   branch: `lyrics/${songId}`,
-  commit_message: `${verb} ${langName} lyrics: ${song.title.en} – ${filmTitle}`,
+  commit_message: `${verb} ${langNames} lyrics: ${song.title.en} – ${filmTitle}`,
   pr_title: `${verb} lyrics: ${song.title.en} – ${filmTitle}`,
   body_file: bodyFile,
 })

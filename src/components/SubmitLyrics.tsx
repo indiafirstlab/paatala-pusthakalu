@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { githubLyricsFormUrl, LYRICS_API } from '../config'
-import { hasLyrics, type Film, type Lang, type Song } from '../data'
+import { hasLyrics, type Film, type Song } from '../data'
 import { useLang } from '../i18n'
 
 type Status =
@@ -14,11 +14,12 @@ type Status =
  * and a GitHub Action turns it into a pull request for the maintainer to review.
  */
 export function SubmitLyrics({ song, film }: { song: Song; film: Film }) {
-  const { lang, t } = useLang()
+  const { t } = useLang()
   const id = useId()
   const [open, setOpen] = useState(false)
   const [status, setStatus] = useState<Status>({ state: 'idle' })
-  const [form, setForm] = useState({ lang: lang as Lang, lyrics: '', name: '', source: '', confirm: false, website: '' })
+  const [form, setForm] = useState({ lyricsTe: '', lyricsEn: '', name: '', source: '', confirm: false, website: '' })
+  const [missing, setMissing] = useState(false)
   const github = githubLyricsFormUrl(song.id, `${song.title.en} – ${film.title.en} (${film.year})`)
   const correcting = hasLyrics(song.id)
 
@@ -26,6 +27,10 @@ export function SubmitLyrics({ song, film }: { song: Song; film: Film }) {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
+    if (!form.lyricsTe.trim() && !form.lyricsEn.trim()) {
+      setMissing(true)
+      return
+    }
     setStatus({ state: 'sending' })
     try {
       const res = await fetch(LYRICS_API, {
@@ -80,31 +85,36 @@ export function SubmitLyrics({ song, film }: { song: Song; film: Film }) {
       <h2 className="submit-lyrics__title">{t(correcting ? 'submitCorrection' : 'submitLyrics')}</h2>
       <p className="submit-lyrics__intro">{t('submitIntro')}</p>
 
-      <fieldset className="submit-lyrics__langs">
-        <legend>{t('submitScript')}</legend>
-        <label>
-          <input type="radio" name={`${id}-lang`} checked={form.lang === 'te'} onChange={() => set('lang', 'te')} />{' '}
-          తెలుగు
-        </label>
-        <label>
-          <input type="radio" name={`${id}-lang`} checked={form.lang === 'en'} onChange={() => set('lang', 'en')} />{' '}
-          English letters
-        </label>
-      </fieldset>
+      <p className="submit-lyrics__hint">{t('submitBothHint')}</p>
 
-      <label className="submit-lyrics__field">
-        <span>{t('lyricsLabel')}</span>
-        <textarea
-          required
-          rows={12}
-          maxLength={20000}
-          value={form.lyrics}
-          onChange={(e) => set('lyrics', e.target.value)}
-          placeholder={form.lang === 'te' ? '[పల్లవి]\nమొదటి వరుస\nరెండో వరుస\n\n[చరణం 1]\n…' : '[Pallavi]\nfirst line\nsecond line\n\n[Charanam 1]\n…'}
-          lang={form.lang}
-        />
-        <small>{t('lyricsFormatHint')}</small>
-      </label>
+      {(['te', 'en'] as const).map((l) => {
+        const key = l === 'te' ? 'lyricsTe' : 'lyricsEn'
+        return (
+          <label className="submit-lyrics__field" key={l}>
+            <span>{t(l === 'te' ? 'lyricsTeLabel' : 'lyricsEnLabel')}</span>
+            <textarea
+              rows={10}
+              maxLength={20000}
+              value={form[key]}
+              onChange={(e) => {
+                set(key, e.target.value)
+                setMissing(false)
+              }}
+              placeholder={l === 'te' ? '[పల్లవి]\nమొదటి వరుస\nరెండో వరుస\n\n[చరణం 1]\n…' : '[Pallavi]\nfirst line\nsecond line\n\n[Charanam 1]\n…'}
+              lang={l}
+              aria-describedby={`${id}-format`}
+            />
+          </label>
+        )
+      })}
+      <small id={`${id}-format`} className="submit-lyrics__format">
+        {t('lyricsFormatHint')}
+      </small>
+      {missing && (
+        <p className="submit-lyrics__error" role="alert">
+          {t('submitNoLyrics')}
+        </p>
+      )}
 
       <label className="submit-lyrics__field">
         <span>{t('yourName')}</span>

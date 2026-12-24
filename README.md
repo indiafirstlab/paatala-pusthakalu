@@ -133,9 +133,10 @@ People can send lyrics without knowing git. See [CONTRIBUTING.md](CONTRIBUTING.m
    fills in the **Submit lyrics** issue form on GitHub.
 2. The website's form posts to `api/submit-lyrics.js`, which opens a `[Lyrics]` issue written
    exactly like the GitHub form's.
-3. The **Lyrics submission** workflow checks the issue (the song exists, the language matches the
-   letters, the permission box is ticked), commits `public/lyrics/<lang>/<song-id>.txt` to a branch
-   named `lyrics/<song-id>`, and opens a pull request that closes the issue.
+3. The **Lyrics submission** workflow checks the issue (the song exists, each lyrics box has the
+   right letters, the permission box is ticked), commits `public/lyrics/te/<song-id>.txt` and/or
+   `public/lyrics/en/<song-id>.txt` to a branch named `lyrics/<song-id>`, and opens one pull
+   request that closes the issue. Telugu and English sent together arrive in the same pull request.
 4. You review and merge. The song turns green on the next deploy.
 
 If something is wrong, the workflow explains it in a comment on the issue instead.

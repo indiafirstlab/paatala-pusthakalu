@@ -12,7 +12,7 @@
  */
 import { LABEL, TITLE_PREFIX, formatIssueBody, validateSubmission } from '../scripts/lyrics-submission.mjs'
 
-const MAX_BODY = 40_000
+const MAX_BODY = 60_000 // Telugu and English lyrics, up to 20,000 characters each
 
 function json(status, data, origin) {
   const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
@@ -73,10 +73,13 @@ export async function POST(request) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
   if (!(await passesTurnstile(input.turnstileToken, ip))) return json(403, { error: 'captcha' }, origin)
 
+  // { lyricsTe, lyricsEn }; an older page sends { lang, lyrics }
+  const lyricsTe = input.lyricsTe ?? (input.lang === 'te' ? input.lyrics : '')
+  const lyricsEn = input.lyricsEn ?? (input.lang === 'en' ? input.lyrics : '')
   const fields = {
     songId: input.songId,
-    language: input.lang,
-    lyrics: input.lyrics,
+    lyricsTe: typeof lyricsTe === 'string' ? lyricsTe : '',
+    lyricsEn: typeof lyricsEn === 'string' ? lyricsEn : '',
     name: input.name,
     source: input.source,
     confirm: input.confirm === true ? '- [X]' : '',
@@ -88,8 +91,10 @@ export async function POST(request) {
   const title = `${TITLE_PREFIX} ${String(input.songTitle ?? checked.songId).replace(/\s+/g, " ").slice(0, 120)}`
   const body = formatIssueBody({
     songId: checked.songId,
-    lang: checked.lang,
-    lyrics: String(input.lyrics).trim(),
+    lyrics: {
+      te: checked.lyrics.te ? fields.lyricsTe.trim() : '',
+      en: checked.lyrics.en ? fields.lyricsEn.trim() : '',
+    },
     name: String(input.name ?? '').slice(0, 80),
     source: String(input.source ?? '').slice(0, 300),
   })
