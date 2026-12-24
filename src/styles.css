@@ -310,6 +310,7 @@ a {
 .search__slip {
   flex: 1 1 18rem;
   display: flex;
+  min-width: 0; /* let the input shrink on narrow phones instead of pushing the button off-screen */
   box-shadow: 3px 3px 0 rgb(0 0 0 / 0.35);
 }
 
@@ -1818,14 +1819,16 @@ a.ad:focus-visible .ad__title {
 
 .stall-frame {
   --post: clamp(12px, 2vw, 22px);
-  margin: 1.4rem clamp(0.4rem, 2vw, 1.5rem) 1rem;
+  --side: clamp(0.4rem, 2vw, 1.5rem);
+  margin: 1.4rem var(--side) 1rem;
 }
 
 /* corrugated tin roof, a little rusty along the bottom */
 .stall-frame__roof {
   position: relative;
   height: 44px;
-  margin-inline: -10px;
+  /* overhangs the stall, but never past the edge of a phone screen */
+  margin-inline: calc(-1 * min(10px, var(--side)));
   background:
     linear-gradient(transparent 55%, rgb(140 70 20 / 0.35)),
     repeating-linear-gradient(90deg, #7f888d 0 5px, #b9c1c4 5px 10px, #e3e7e8 10px 12px, #a2aaae 12px 18px, #737b80 18px 22px);
