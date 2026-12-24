@@ -16,12 +16,14 @@ Most Telugu film lyrics belong to their writers and music labels. Please do not 
 ## 1. On the website (no GitHub account)
 
 Open the song's page and press **ఈ పాట సాహిత్యం పంపండి / Send the lyrics of this song**.
-Fill in the lyrics, tick the box and send. You will get a link to follow the review.
+Fill in the Telugu box, the English letters box, or both, tick the box and send.
+Both languages go into one review. You will get a link to follow it.
 
 ## 2. On GitHub (issue form)
 
 Open **Issues → New issue → Submit lyrics**, or use the "Send on GitHub" link on a song page,
 which fills in the song for you. Give the song id: the end of the song page address, after `#/song/`.
+The form has a Telugu box and an English letters box: fill one or both in the same issue.
 
 ## 3. A pull request
 
@@ -44,8 +46,8 @@ A line in square brackets starts a section; a blank line separates stanzas.
 ## What happens after you send
 
 1. An issue titled `[Lyrics] …` is opened (by you on GitHub, or by the website for you).
-2. The **Lyrics submission** GitHub Action checks it: the song exists, the language matches the letters, the box is ticked.
-3. It commits the file to a branch named `lyrics/<song-id>` and opens a pull request that closes the issue.
+2. The **Lyrics submission** GitHub Action checks it: the song exists, each box has the right letters, the box is ticked.
+3. It commits the Telugu and/or English file to a branch named `lyrics/<song-id>` and opens a pull request that closes the issue.
 4. A maintainer checks the words and merges. The site shows the green badge on the next deploy.
 
 If something is wrong, the Action explains it in a comment on the issue.

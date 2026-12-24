@@ -1,5 +1,5 @@
 name: Submit lyrics / సాహిత్యం పంపండి
-description: Send the lyrics of a song. A pull request is created for review automatically.
+description: Send the lyrics of a song, in Telugu, English letters or both. One pull request is created for review automatically.
 title: "[Lyrics] "
 labels: ["lyrics-submission"]
 body:
@@ -23,31 +23,32 @@ body:
       placeholder: annamayya-1997--adhivo-alladivo
     validations:
       required: true
-  - type: dropdown
-    id: language
-    attributes:
-      label: Language
-      description: Which script are the lyrics written in?
-      options:
-        - తెలుగు (te)
-        - English letters (en)
-    validations:
-      required: true
   - type: textarea
-    id: lyrics
+    id: lyrics-te
     attributes:
-      label: Lyrics
+      label: Lyrics in Telugu script
       description: |
+        Fill in this box, the English letters box below, or both: they go in one pull request.
         Put a section name in square brackets on its own line, and leave a blank line between stanzas.
       placeholder: |
         [పల్లవి]
-        first line
-        second line
+        మొదటి వరుస
+        రెండో వరుస
 
         [చరణం 1]
         ...
-    validations:
-      required: true
+  - type: textarea
+    id: lyrics-en
+    attributes:
+      label: Lyrics in English letters
+      description: The same song written in English letters (transliteration), if you have it.
+      placeholder: |
+        [Pallavi]
+        first line
+        second line
+
+        [Charanam 1]
+        ...
   - type: input
     id: name
     attributes:
