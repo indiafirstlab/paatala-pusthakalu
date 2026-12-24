@@ -1,0 +1,84 @@
+# Turns a "[Lyrics]" issue (from the website or the GitHub issue form) into a pull request:
+# branch lyrics/<song-id>, one file public/lyrics/<lang>/<song-id>.txt, "Closes #issue".
+#
+# Repository settings needed once:
+#   Settings → Actions → General → Workflow permissions → tick
+#   "Allow GitHub Actions to create and approve pull requests".
+name: Lyrics submission
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+concurrency:
+  group: lyrics-submission-${{ github.event.issue.number }}
+
+jobs:
+  pull-request:
+    if: startsWith(github.event.issue.title, '[Lyrics]') || contains(github.event.issue.labels.*.name, 'lyrics-submission')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # The issue text is read from the event file inside the script, never pasted into a shell
+      - name: Read and check the submission
+        id: parse
+        run: node scripts/lyrics-from-issue.mjs
+
+      - name: Explain what is wrong
+        if: steps.parse.outputs.error != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          PROBLEM: ${{ steps.parse.outputs.error }}
+        run: |
+          printf 'Thank you for sending lyrics! They could not be turned into a pull request yet:\n\n> %s\n\nPlease open a new submission with this fixed.\n' "$PROBLEM" > comment.md
+          gh issue comment "$ISSUE" --body-file comment.md
+          gh issue edit "$ISSUE" --add-label invalid || true
+
+      - name: Commit to a branch and open the pull request
+        if: steps.parse.outputs.error == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          BASE: ${{ github.event.repository.default_branch }}
+          FILE: ${{ steps.parse.outputs.file }}
+          BRANCH: ${{ steps.parse.outputs.branch }}
+          COMMIT_MESSAGE: ${{ steps.parse.outputs.commit_message }}
+          PR_TITLE: ${{ steps.parse.outputs.pr_title }}
+          BODY_FILE: ${{ steps.parse.outputs.body_file }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898319+github-actions[bot]@users.noreply.github.com"
+
+          # A second submission for the same song gets its own branch
+          branch="$BRANCH"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            branch="$BRANCH-$ISSUE"
+          fi
+
+          git switch -c "$branch"
+          git add -- "$FILE"
+          if git diff --cached --quiet; then
+            gh issue comment "$ISSUE" --body "Thank you! These lyrics are exactly the same as the ones already on the site, so there is nothing to change."
+            gh issue close "$ISSUE" --reason "not planned"
+            exit 0
+          fi
+          git commit -m "$COMMIT_MESSAGE" -m "Submitted in #$ISSUE"
+          git push origin "$branch"
+
+          url=$(gh pr create --base "$BASE" --head "$branch" --title "$PR_TITLE" --body-file "$BODY_FILE" --label lyrics-submission 2>/dev/null \
+            || gh pr create --base "$BASE" --head "$branch" --title "$PR_TITLE" --body-file "$BODY_FILE")
+          gh issue comment "$ISSUE" --body "Thank you! A pull request was created for review: $url"

@@ -1,0 +1,67 @@
+name: Submit lyrics / సాహిత్యం పంపండి
+description: Send the lyrics of a song. A pull request is created for review automatically.
+title: "[Lyrics] "
+labels: ["lyrics-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping fill the booklets! A bot turns this issue into a pull request,
+        and a maintainer reviews it before it goes on the site.
+
+        Find the **song id** at the end of the song's address on the site:
+        `…/#/song/annamayya-1997--adhivo-alladivo` → `annamayya-1997--adhivo-alladivo`
+
+        Only send lyrics that are in the public domain (for example Annamayya, Tyagaraja,
+        Ramadasu), that you wrote yourself, or that you have permission to share.
+        Film lyrics belong to their writers and music labels.
+  - type: input
+    id: song-id
+    attributes:
+      label: Song ID
+      description: From the song's address on the site.
+      placeholder: annamayya-1997--adhivo-alladivo
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      description: Which script are the lyrics written in?
+      options:
+        - తెలుగు (te)
+        - English letters (en)
+    validations:
+      required: true
+  - type: textarea
+    id: lyrics
+    attributes:
+      label: Lyrics
+      description: |
+        Put a section name in square brackets on its own line, and leave a blank line between stanzas.
+      placeholder: |
+        [పల్లవి]
+        first line
+        second line
+
+        [చరణం 1]
+        ...
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Your name (optional)
+      description: Shown in the pull request as the person who sent the lyrics.
+  - type: input
+    id: source
+    attributes:
+      label: Where the words come from (optional)
+      description: A link or a book name, if you copied them from somewhere.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: These lyrics are in the public domain, written by me, or shared with permission.
+          required: true

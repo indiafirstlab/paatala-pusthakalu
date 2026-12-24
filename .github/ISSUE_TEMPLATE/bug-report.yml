@@ -1,0 +1,56 @@
+name: Bug report / సమస్య తెలపండి
+description: Something on the site is broken or looks wrong.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping fix the stall! Wrong singer, lyricist or year on a song?
+        Use the **Wrong song details** form instead.
+        Found a security problem? Please don't open an issue: see [SECURITY.md](../blob/main/SECURITY.md).
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page where it happens.
+      placeholder: https://…/#/song/annamayya-1997--adhivo-alladivo
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see? A screenshot helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Phone
+        - Tablet
+        - Computer
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Chrome 131 on Android
+  - type: dropdown
+    id: language
+    attributes:
+      label: Site language when it happened
+      options:
+        - తెలుగు
+        - English

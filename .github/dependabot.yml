@@ -1,0 +1,46 @@
+# Dependabot keeps npm packages and GitHub Actions up to date.
+# Version updates come once a week, grouped so there are only a few pull requests to review.
+# Security updates come as soon as a fix is out (turn them on in Settings → Code security).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+      prefix-development: deps-dev
+    groups:
+      # small, safe updates in one pull request
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      # React and its types move together
+      react:
+        patterns: [react, react-dom, "@types/react", "@types/react-dom"]
+        update-types: [major]
+      # Vite and its plugins move together
+      vite:
+        patterns: [vite, "@vitejs/*"]
+        update-types: [major]
+      # the lint toolchain moves together
+      lint:
+        patterns: [eslint, "@eslint/*", "eslint-*", typescript-eslint, globals]
+        update-types: [major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Asia/Kolkata
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]

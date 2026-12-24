@@ -1,0 +1,46 @@
+name: Wrong song details / వివరాల్లో తప్పు
+description: A film, song title, singer, lyricist, music director or year is wrong or missing.
+title: "[Details] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Song details come from English Wikipedia, so some are wrong or missing.
+        Tell us what to fix, and where the right details can be checked.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the song or booklet page.
+      placeholder: https://…/#/song/annamayya-1997--adhivo-alladivo
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: What is wrong?
+      multiple: true
+      options:
+        - Film name or year
+        - Song title
+        - Singers
+        - Lyricist
+        - Music director
+        - A song is missing from the film
+        - Telugu spelling
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: The right details
+      description: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can this be checked?
+      description: A link to the film's audio credits, a Wikipedia page, the audio label's page or similar.

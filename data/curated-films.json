@@ -1,0 +1,179 @@
+[
+  {
+    "id": "sankarabharanam",
+    "title": { "te": "శంకరాభరణం", "en": "Sankarabharanam" },
+    "year": 1980,
+    "music": ["kvmahadevan"],
+    "songs": [
+      { "id": "sankara-nadasareerapara", "title": { "te": "శంకరా నాదశరీరాపరా", "en": "Sankara Nadasareerapara" }, "singers": ["spb"], "lyricists": ["veturi"] },
+      { "id": "omkara-nadanu", "title": { "te": "ఓంకార నాదాను", "en": "Omkara Nadanu" }, "singers": ["spb", "janaki"], "lyricists": ["veturi"] },
+      { "id": "dorakuna-ituvanti-seva", "title": { "te": "దొరకునా ఇటువంటి సేవ", "en": "Dorakuna Ituvanti Seva" }, "singers": ["spb", "vani"], "lyricists": ["veturi"] },
+      { "id": "saamaja-vara-gamana", "title": { "te": "సామజ వర గమన", "en": "Saamaja Vara Gamana" }, "singers": ["spb", "janaki"], "lyricists": ["tyagaraja"] },
+      { "id": "ragam-taanam-pallavi", "title": { "te": "రాగం తానం పల్లవి", "en": "Raagam Taanam Pallavi" }, "singers": ["spb"], "lyricists": ["veturi"] }
+    ]
+  },
+  {
+    "id": "sagara-sangamam",
+    "title": { "te": "సాగర సంగమం", "en": "Sagara Sangamam" },
+    "year": 1983,
+    "music": ["ilaiyaraaja"],
+    "songs": [
+      { "id": "vedam-anuvanuvuna", "title": { "te": "వేదం అణువణువున నాదం", "en": "Vedam Anuvanuvuna Naadam" }, "singers": ["spb", "janaki"], "lyricists": ["veturi"] },
+      { "id": "om-namah-sivaya", "title": { "te": "ఓం నమః శివాయ", "en": "Om Namah Sivaya" }, "singers": ["janaki"], "lyricists": ["veturi"] },
+      { "id": "takita-tadhimi", "title": { "te": "తకిట తధిమి తకిట తధిమి", "en": "Takita Tadhimi" }, "singers": ["spb"], "lyricists": ["veturi"] },
+      { "id": "naada-vinodamu", "title": { "te": "నాద వినోదము", "en": "Naada Vinodamu" }, "singers": ["spb", "sailaja"], "lyricists": ["veturi"] },
+      { "id": "mounamelanoyi", "title": { "te": "మౌనమేలనోయి", "en": "Mounamelanoyi" }, "singers": ["spb", "janaki"], "lyricists": ["veturi"] }
+    ]
+  },
+  {
+    "id": "rudraveena",
+    "title": { "te": "రుద్రవీణ", "en": "Rudraveena" },
+    "year": 1988,
+    "music": ["ilaiyaraaja"],
+    "songs": [
+      { "id": "lalitha-priya-kamalam", "title": { "te": "లలిత ప్రియ కమలం", "en": "Lalitha Priya Kamalam" }, "singers": ["yesudas", "chitra"], "lyricists": ["sirivennela"] },
+      { "id": "nammaku-nammaku", "title": { "te": "నమ్మకు నమ్మకు ఈ రేయిని", "en": "Nammaku Nammaku Ee Reyini" }, "singers": ["spb"], "lyricists": ["sirivennela"] },
+      { "id": "taralirada", "title": { "te": "తరలిరాద తనే వసంతం", "en": "Taralirada Tane Vasantam" }, "singers": ["spb"], "lyricists": ["sirivennela"] }
+    ]
+  },
+  {
+    "id": "geethanjali",
+    "title": { "te": "గీతాంజలి", "en": "Geethanjali" },
+    "year": 1989,
+    "music": ["ilaiyaraaja"],
+    "songs": [
+      { "id": "o-papa-laali", "title": { "te": "ఓ పాపా లాలి", "en": "O Papa Laali" }, "singers": ["spb"], "lyricists": ["veturi"] },
+      { "id": "aamani-paadave", "title": { "te": "ఆమని పాడవే హాయిగా", "en": "Aamani Paadave Haayigaa" }, "singers": ["spb"], "lyricists": ["veturi"] },
+      { "id": "o-priya-priya", "title": { "te": "ఓ ప్రియా ప్రియా", "en": "O Priya Priya" }, "singers": ["mano", "chitra"], "lyricists": ["veturi"] },
+      { "id": "jallanta-kavvinta", "title": { "te": "జల్లంత కవ్వింత", "en": "Jallanta Kavvinta" }, "singers": ["chitra"], "lyricists": ["veturi"] }
+    ]
+  },
+  {
+    "id": "jagadeka-veerudu-athiloka-sundari",
+    "title": { "te": "జగదేక వీరుడు అతిలోక సుందరి", "en": "Jagadeka Veerudu Athiloka Sundari" },
+    "year": 1990,
+    "music": ["ilaiyaraaja"],
+    "songs": [
+      { "id": "abbanee-teeyani-debba", "title": { "te": "అబ్బనీ తీయని దెబ్బ", "en": "Abbanee Teeyani Debba" }, "singers": ["spb", "chitra"], "lyricists": ["veturi"] },
+      { "id": "andalalo-aho-mahodayam", "title": { "te": "అందాలలో అహో మహోదయం", "en": "Andalalo Aho Mahodayam" }, "singers": ["spb", "janaki"], "lyricists": ["veturi"] },
+      { "id": "yamaho-nee-yama-yama", "title": { "te": "యమహో నీ యమ యమ అందం", "en": "Yamaho Nee Yama Yama Andam" }, "singers": ["spb", "janaki"], "lyricists": ["veturi"] }
+    ]
+  },
+  {
+    "id": "roja",
+    "title": { "te": "రోజా", "en": "Roja" },
+    "year": 1992,
+    "music": ["rahman"],
+    "songs": [
+      { "id": "chinni-chinni-aasa", "title": { "te": "చిన్ని చిన్ని ఆశ", "en": "Chinni Chinni Aasa" }, "singers": ["minmini"], "lyricists": ["rajasri"] },
+      { "id": "naa-cheli-rojave", "title": { "te": "నా చెలి రోజావే", "en": "Naa Cheli Rojave" }, "singers": ["spb"], "lyricists": ["rajasri"] }
+    ]
+  },
+  {
+    "id": "gulabi",
+    "title": { "te": "గులాబి", "en": "Gulabi" },
+    "year": 1995,
+    "music": ["shashipreetam"],
+    "songs": [
+      { "id": "ee-velalo-neevu", "title": { "te": "ఈ వేళలో నీవు", "en": "Ee Velalo Neevu" }, "singers": ["sunitha"], "lyricists": ["sirivennela"] }
+    ]
+  },
+  {
+    "id": "okkadu",
+    "title": { "te": "ఒక్కడు", "en": "Okkadu" },
+    "year": 2003,
+    "music": ["manisharma"],
+    "songs": [
+      { "id": "cheppave-chirugali", "title": { "te": "చెప్పవే చిరుగాలి", "en": "Cheppave Chirugaali" }, "singers": ["udit", "sujatha"], "lyricists": ["sirivennela"] }
+    ]
+  },
+  {
+    "id": "kotha-bangaru-lokam",
+    "title": { "te": "కొత్త బంగారు లోకం", "en": "Kotha Bangaru Lokam" },
+    "year": 2008,
+    "music": ["mickey"],
+    "songs": [
+      { "id": "nijanga-nenena", "title": { "te": "నిజంగా నేనేనా", "en": "Nijanga Nenena" }, "singers": ["karthik"], "lyricists": ["sirivennela"] }
+    ]
+  },
+  {
+    "id": "baahubali-the-beginning",
+    "title": { "te": "బాహుబలి: ది బిగినింగ్", "en": "Baahubali: The Beginning" },
+    "year": 2015,
+    "music": ["keeravani"],
+    "songs": [
+      { "id": "pacha-bottesina", "title": { "te": "పచ్చబొట్టేసిన", "en": "Pacha Bottesina" }, "singers": ["karthik", "damini"], "lyricists": ["ananthasriram"] },
+      { "id": "manohari", "title": { "te": "మనోహరి", "en": "Manohari" }, "singers": ["mohana", "revanth"], "lyricists": ["chaitanyaprasad"] }
+    ]
+  },
+  {
+    "id": "fidaa",
+    "title": { "te": "ఫిదా", "en": "Fidaa" },
+    "year": 2017,
+    "music": ["shakthikanth"],
+    "songs": [
+      { "id": "vachinde", "title": { "te": "వచ్చిందే", "en": "Vachinde" }, "singers": ["madhupriya", "ramki"], "lyricists": ["suddala"] }
+    ]
+  },
+  {
+    "id": "rangasthalam",
+    "title": { "te": "రంగస్థలం", "en": "Rangasthalam" },
+    "year": 2018,
+    "music": ["dsp"],
+    "songs": [
+      { "id": "rangamma-mangamma", "title": { "te": "రంగమ్మ మంగమ్మ", "en": "Rangamma Mangamma" }, "singers": ["manasi"], "lyricists": ["chandrabose"] },
+      { "id": "yentha-sakkagunnave", "title": { "te": "ఎంత సక్కగున్నావే", "en": "Yentha Sakkagunnave" }, "singers": ["dsp"], "lyricists": ["chandrabose"] }
+    ]
+  },
+  {
+    "id": "geetha-govindam",
+    "title": { "te": "గీత గోవిందం", "en": "Geetha Govindam" },
+    "year": 2018,
+    "music": ["gopisundar"],
+    "songs": [
+      { "id": "inkem-inkem", "title": { "te": "ఇంకేం ఇంకేం ఇంకేం కావాలే", "en": "Inkem Inkem Inkem Kaavaale" }, "singers": ["sid"], "lyricists": ["ananthasriram"] },
+      { "id": "vachindamma", "title": { "te": "వచ్చిందమ్మా", "en": "Vachindamma" }, "singers": ["sid"], "lyricists": ["sreemani"] }
+    ]
+  },
+  {
+    "id": "ala-vaikunthapurramuloo",
+    "title": { "te": "అల వైకుంఠపురములో", "en": "Ala Vaikunthapurramuloo" },
+    "year": 2020,
+    "music": ["thaman"],
+    "songs": [
+      { "id": "samajavaragamana", "title": { "te": "సామజవరగమన", "en": "Samajavaragamana" }, "singers": ["sid"], "lyricists": ["sirivennela"] },
+      { "id": "ramuloo-ramulaa", "title": { "te": "రాములో రాములా", "en": "Ramuloo Ramulaa" }, "singers": ["anurag", "mangli"], "lyricists": ["kasarla"] },
+      { "id": "butta-bomma", "title": { "te": "బుట్టబొమ్మ", "en": "Butta Bomma" }, "singers": ["armaan"], "lyricists": ["ramajogayya"] }
+    ]
+  },
+  {
+    "id": "pushpa-the-rise",
+    "title": { "te": "పుష్ప: ది రైజ్", "en": "Pushpa: The Rise" },
+    "year": 2021,
+    "music": ["dsp"],
+    "songs": [
+      { "id": "srivalli", "title": { "te": "చూపే బంగారమాయెనే శ్రీవల్లి", "en": "Srivalli" }, "singers": ["sid"], "lyricists": ["chandrabose"] },
+      { "id": "oo-antava", "title": { "te": "ఊ అంటావా", "en": "Oo Antava" }, "singers": ["indravathi"], "lyricists": ["chandrabose"] },
+      { "id": "saami-saami", "title": { "te": "సామీ సామీ", "en": "Saami Saami" }, "singers": ["mounika"], "lyricists": ["chandrabose"] }
+    ]
+  },
+  {
+    "id": "rrr",
+    "title": { "te": "ఆర్ ఆర్ ఆర్", "en": "RRR" },
+    "year": 2022,
+    "music": ["keeravani"],
+    "songs": [
+      { "id": "naatu-naatu", "title": { "te": "నాటు నాటు", "en": "Naatu Naatu" }, "singers": ["rahulsipligunj", "kaalabhairava"], "lyricists": ["chandrabose"] },
+      { "id": "dosti", "title": { "te": "దోస్తీ", "en": "Dosti" }, "singers": ["hemachandra"], "lyricists": ["sirivennela"] }
+    ]
+  },
+  {
+    "id": "sita-ramam",
+    "title": { "te": "సీతా రామం", "en": "Sita Ramam" },
+    "year": 2022,
+    "music": ["vishal"],
+    "songs": [
+      { "id": "inthandham", "title": { "te": "ఇంతందం", "en": "Inthandham" }, "singers": ["spcharan"], "lyricists": ["krishnakanth"] }
+    ]
+  }
+]
