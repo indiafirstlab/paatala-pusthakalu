@@ -105,11 +105,15 @@ The songs on air are listed in `public/data/radio.json`, by song id:
 "sita-ramam-2022--kaanunna-kalyanam": { "yt": "jwY0wDCQt4s", "sec": 206 }
 ```
 
-`yt` is the YouTube video id and `sec` is its length in seconds. Use the music label's own
-upload, and check that it can be embedded. To add songs in bulk, set `YOUTUBE_API_KEY` (a YouTube
-Data API v3 key) and run `npm run radio:find`. It looks up about 90 songs a day on the free quota
-and fills in any missing lengths. It takes the top search result, so check `git diff` before you
-commit. A video that YouTube won't play is skipped.
+`yt` is the YouTube video id and `sec` is its length in seconds.
+
+To fill the radio, put a YouTube Data API v3 key in `.env.local` as `YOUTUBE_API_KEY` and run
+`npm run radio:find`. It reads the full upload lists of the official Telugu music labels (Aditya,
+Lahari, T-Series, Sony Music South, Mango, Saregama and others) and takes a video for a song when
+its title names both the song and the film. Then it drops anything YouTube won't embed. All the
+channels fit in one day's free quota. `--search 90` then searches YouTube for up to 90 songs
+still missing, and `--dry-run` shows the matches without writing anything. Matching is by
+names, so check `git diff` before you commit. Entries made by hand are kept.
 
 ## Lyrics
 

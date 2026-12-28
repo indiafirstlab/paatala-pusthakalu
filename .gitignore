@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .wiki-cache/
 local/*
+
+# YouTube upload lists cached by npm run radio:find
+.radio-cache/
