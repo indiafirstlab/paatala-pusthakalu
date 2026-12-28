@@ -92,6 +92,25 @@ where it is published.
 then run the import again. Hand-made entries add Telugu titles, keep the song ids that lyrics files
 use, and add films Wikipedia has no song list for. Where Wikipedia has the film, its credits win.
 
+## Paatala Radio
+
+The transistor radio in the corner is one station that plays all day and all night. Every visitor
+hears the same song at the same second. There is no server behind it: the playlist is shuffled
+afresh for each round, and the clock decides where in the round the station is. The sound comes
+from YouTube's embedded player, so the site never hosts audio.
+
+The songs on air are listed in `public/data/radio.json`, by song id:
+
+```json
+"sita-ramam-2022--kaanunna-kalyanam": { "yt": "jwY0wDCQt4s", "sec": 206 }
+```
+
+`yt` is the YouTube video id and `sec` is its length in seconds. Use the music label's own
+upload, and check that it can be embedded. To add songs in bulk, set `YOUTUBE_API_KEY` (a YouTube
+Data API v3 key) and run `npm run radio:find`. It looks up about 90 songs a day on the free quota
+and fills in any missing lengths. It takes the top search result, so check `git diff` before you
+commit. A video that YouTube won't play is skipped.
+
 ## Lyrics
 
 Lyrics are plain text files, loaded only when someone opens the song:

@@ -4,6 +4,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { HomePage } from './components/HomePage'
 import { LyricsListPage, PersonPage, SearchPage } from './components/ListPages'
+import { Radio } from './components/Radio'
 import { SongPage } from './components/SongPage'
 import { LangProvider } from './i18n'
 import { useRoute, type Route } from './router'
@@ -34,6 +35,7 @@ export default function App() {
       <Header key={route.name === 'search' ? route.q : 'header'} route={route} />
       <Page route={route} />
       <Footer />
+      <Radio />
     </LangProvider>
   )
 }
