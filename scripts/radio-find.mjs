@@ -15,6 +15,7 @@
  * Matching is by names: a video is taken for a song when its title has both the song's
  * and the film's name in it. Check `git diff` before committing. A wrong video can be fixed
  * by hand: "<song-id>": { "yt": "<video id>", "sec": <length> }. Entries made by hand are kept.
+ * Add a wrong match to data/radio-rejected.json so it is never picked again.
  */
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -55,6 +56,10 @@ const dryRun = flag('--dry-run')
 
 const films = JSON.parse(await readFile(path.join(ROOT, 'public/data/films.json'), 'utf8'))
 const radio = existsSync(RADIO) ? JSON.parse(await readFile(RADIO, 'utf8')) : {}
+/** Videos checked and found wrong for a song: never matched to it again */
+const REJECTED = path.join(ROOT, 'data/radio-rejected.json')
+const rejected = existsSync(REJECTED) ? JSON.parse(await readFile(REJECTED, 'utf8')) : {}
+const isRejected = (songId, videoId) => rejected[songId]?.yt.includes(videoId) ?? false
 const before = Object.keys(radio).length
 
 let units = 0
@@ -69,11 +74,8 @@ async function api(endpoint, params, cost = 1) {
 
 /* ---- Names, made comparable across spellings: Manasantha / Manasanta, Bheemudo / Bhimudo ---- */
 
-function skeleton(text) {
-  return text
-    .normalize('NFKD')
-    .toLowerCase()
-    .replace(/[^a-z]/g, '')
+function wordSkeleton(word) {
+  return word
     .replace(/ee/g, 'i')
     .replace(/oo/g, 'u')
     .replace(/([bcdgkpst])h/g, '$1')
@@ -82,9 +84,20 @@ function skeleton(text) {
     .replace(/(.)\1+/g, '$1')
 }
 
+/** Word by word, so "Manam" doesn't match inside "Manamey", padded with spaces for whole-word search */
+function skeleton(text) {
+  const words = text
+    .normalize('NFKD')
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter(Boolean)
+    .map(wordSkeleton)
+  return words.length ? ` ${words.join(' ')} ` : ''
+}
+
 // Not a song, or not the Telugu version of one
 const NOT_A_SONG =
-  /jukebox|trailer|teaser|making|promo|\bbgm\b|dialogue|scene|comedy|karaoke|instrumental|cover|reaction|launch|event|#shorts|\bshorts\b|status|full movie|\bhindi\b|\btamil\b|\bkannada\b|\bmalayalam\b/i
+  /jukebox|trailer|teaser|making|promo|\bbgm\b|dialogue|scene|comedy|karaoke|instrumental|cover|reaction|launch|event|#shorts|\bshorts\b|status|full movie|remix|\bdj\b|lo-?fi|slowed|reverb|rap version|preview|trivia|performance|celebration|success meet|veduka|version[- ]?0?[2-9]|\bhindi\b|\btamil\b|\bkannada\b|\bmalayalam\b/i
 
 /** Better versions score higher: the film's own video, then lyric videos */
 function quality(title) {
@@ -148,7 +161,7 @@ for (const film of films) {
 const best = new Map() // song id → { video, score }
 let compared = 0
 for (const [filmKey, sameName] of filmsBySkeleton) {
-  if (filmKey.length < 3) continue
+  if (filmKey.trim().length < 3) continue
   for (const video of videos) {
     if (!video.key.includes(filmKey)) continue
     // two films of the same name (a remake): the year in the description decides
@@ -156,15 +169,16 @@ for (const [filmKey, sameName] of filmsBySkeleton) {
       sameName.length === 1 ? sameName[0] : sameName.find((f) => video.year.includes(String(f.year)) || video.title.includes(String(f.year)))
     if (!film) continue
     // the longest song name that fits, so "Manasa" doesn't take "Manasa O Manasa"'s video
-    const rest = video.key.replace(filmKey, '')
+    const rest = video.key.replace(filmKey, ' ')
     let song = null
     for (const s of film.songs) {
       const k = skeleton(s.title.en)
-      if (k.length >= 3 && (rest.includes(k) || (k === filmKey && video.key.split(filmKey).length > 2)))
+      if (s.singers.length === 0) continue // a background-score track, not a song
+      if (k.trim().length >= 3 && (rest.includes(k) || (k === filmKey && video.key.split(filmKey).length > 2)))
         if (!song || k.length > skeleton(song.title.en).length) song = s
     }
     compared++
-    if (!song || radio[song.id]) continue
+    if (!song || radio[song.id] || isRejected(song.id, video.id)) continue
     // nearer the start of the title is the song's own name, not a mention
     const score = quality(video.title) * 10 - video.rank - video.key.length / 100
     const held = best.get(song.id)
@@ -189,7 +203,7 @@ if (searchLimit > 0) {
         100,
       )
       const hit = items[0]
-      if (hit && !NOT_A_SONG.test(hit.snippet.title)) best.set(song.id, { video: { id: hit.id.videoId, title: hit.snippet.title }, score: 0 })
+      if (hit && !NOT_A_SONG.test(hit.snippet.title) && !isRejected(song.id, hit.id.videoId)) best.set(song.id, { video: { id: hit.id.videoId, title: hit.snippet.title }, score: 0 })
     } catch (err) {
       console.error(`Search stopped: ${err.message}`)
       break
