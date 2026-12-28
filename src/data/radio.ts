@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { getSong, type SongEntry } from '.'
 
 /**
@@ -32,7 +33,18 @@ const ON_AIR = Date.UTC(2026, 0, 1) / 1000
 /** For a song whose length nobody has filled in yet */
 const DEFAULT_SEC = 300
 
-export async function loadRadio(): Promise<RadioTrack[]> {
+let radioPromise: Promise<RadioTrack[]> | null = null
+
+/** The songs on air, fetched once and shared by the radio and the song pages */
+export function loadRadio(): Promise<RadioTrack[]> {
+  radioPromise ??= fetchRadio().catch(() => {
+    radioPromise = null
+    return []
+  })
+  return radioPromise
+}
+
+async function fetchRadio(): Promise<RadioTrack[]> {
   const res = await fetch(`${import.meta.env.BASE_URL}data/radio.json`)
   if (!res.ok) return []
   const file = (await res.json()) as RadioFile
@@ -44,6 +56,34 @@ export async function loadRadio(): Promise<RadioTrack[]> {
       if (!entry || !yt) return []
       return [{ entry, yt, sec: sec && sec > 30 ? sec : DEFAULT_SEC }]
     })
+}
+
+/** The song's radio track, once radio.json has loaded; null when the song is not on the radio */
+export function useRadioTrack(songId: string) {
+  const [track, setTrack] = useState<RadioTrack | null>(null)
+  useEffect(() => {
+    let live = true
+    loadRadio().then((tracks) => {
+      if (live) setTrack(tracks.find((t) => t.entry.song.id === songId) ?? null)
+    })
+    return () => {
+      live = false
+    }
+  }, [songId])
+  return track
+}
+
+/* A song page asks the radio to play one song: a request, like phoning in to the station */
+const REQUEST_EVENT = 'pp-radio-request'
+
+export function requestSong(songId: string) {
+  window.dispatchEvent(new CustomEvent(REQUEST_EVENT, { detail: songId }))
+}
+
+export function onSongRequest(listener: (songId: string) => void) {
+  const handler = (e: Event) => listener((e as CustomEvent<string>).detail)
+  window.addEventListener(REQUEST_EVENT, handler)
+  return () => window.removeEventListener(REQUEST_EVENT, handler)
 }
 
 /** A small seeded random number generator, so every visitor gets the same shuffle */

@@ -166,6 +166,8 @@ const strings = {
   radioError: { te: 'స్టేషన్ అందడం లేదు.', en: "Can't reach the station." },
   radioSongs: { te: 'పాటలు ప్రసారంలో', en: 'songs on air' },
   radioNext: { te: 'తరువాత', en: 'Up next' },
+  radioRequest: { te: 'మీరు కోరిన పాట', en: 'Your request' },
+  radioPlaySong: { te: 'ఈ పాట రేడియోలో వినండి', en: 'Play this song on the radio' },
   radioVolume: { te: 'శబ్దం', en: 'Volume' },
   radioMute: { te: 'శబ్దం ఆపు', en: 'Mute' },
   radioUnmute: { te: 'శబ్దం వినిపించు', en: 'Unmute' },

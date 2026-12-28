@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { personName, txt } from '../data'
-import { loadRadio, nowSeconds, slotAt, type RadioTrack, type Slot } from '../data/radio'
+import { loadRadio, nowSeconds, onSongRequest, slotAt, type RadioTrack, type Slot } from '../data/radio'
 import { useLang } from '../i18n'
 import { href } from '../router'
 
@@ -87,6 +87,8 @@ export function Radio() {
   const [tracks, setTracks] = useState<RadioTrack[]>([])
   const count = tracks.length
   const [muted, setMuted] = useState(false)
+  // true while a song someone asked for on its song page is playing, instead of the station
+  const [request, setRequest] = useState(false)
   const [volume, setVolume] = useState(() => {
     const saved = Number(localStorage.getItem(VOLUME_KEY))
     return saved > 0 && saved <= 100 ? saved : 80
@@ -99,6 +101,10 @@ export function Radio() {
   // videos YouTube would not play here (removed, or embedding turned off)
   const brokenRef = useRef(new Set<string>())
   const volumeRef = useRef(volume)
+  const requestRef = useRef(false)
+  // a song asked for before the player was ready
+  const pendingRef = useRef<string | null>(null)
+  const poweringRef = useRef(false)
 
   /**
    * Plays what the station is playing now. `after` is the song that just finished:
@@ -121,19 +127,46 @@ export function Radio() {
       setStatus('error')
       return
     }
+    requestRef.current = false
+    setRequest(false)
     slotRef.current = next
     setSlot(next)
     setElapsed(live ? now - next.startsAt : 0)
     player.loadVideoById({ videoId: next.track.yt, startSeconds: live ? Math.floor(now - next.startsAt) : 0 })
   }, [])
 
+  /** Plays one song from its start, then goes back to the station */
+  const playRequest = useCallback(
+    (songId: string) => {
+      const player = playerRef.current
+      const tracks = tracksRef.current
+      const position = tracks.findIndex((tr) => tr.entry.song.id === songId)
+      if (!player || position < 0 || brokenRef.current.has(tracks[position].yt)) return tune()
+      const track = tracks[position]
+      const now = nowSeconds()
+      const next = { track, startsAt: now, endsAt: now + track.sec, position }
+      requestRef.current = true
+      setRequest(true)
+      slotRef.current = next
+      setSlot(next)
+      setElapsed(0)
+      setStatus((s) => (s === 'playing' ? s : 'tuning'))
+      player.loadVideoById({ videoId: track.yt, startSeconds: 0 })
+      player.playVideo()
+    },
+    [tune],
+  )
+
   const powerOn = useCallback(async () => {
+    if (poweringRef.current) return
+    poweringRef.current = true
     setStatus('tuning')
     try {
       const [YT, tracks] = await Promise.all([loadYouTubeApi(), loadRadio()])
       tracksRef.current = tracks
       setTracks(tracks)
       if (tracks.length === 0) {
+        poweringRef.current = false
         setStatus('empty')
         return
       }
@@ -149,8 +182,12 @@ export function Radio() {
         playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3 },
         events: {
           onReady: () => {
+            poweringRef.current = false
             playerRef.current?.setVolume(volumeRef.current)
-            tune()
+            const asked = pendingRef.current
+            pendingRef.current = null
+            if (asked) playRequest(asked)
+            else tune()
             // a browser that blocks sound until a tap leaves the video waiting
             setTimeout(() => {
               if (!started) setStatus((s) => (s === 'tuning' ? 'blocked' : s))
@@ -163,7 +200,8 @@ export function Radio() {
             } else if (data === YT_PAUSED) {
               setStatus('paused')
             } else if (data === YT_ENDED) {
-              tune(slotRef.current ?? undefined)
+              // after a request, back to whatever the station is playing now
+              tune(requestRef.current ? undefined : (slotRef.current ?? undefined))
             }
           },
           onError: () => {
@@ -174,15 +212,20 @@ export function Radio() {
         },
       })
     } catch {
+      poweringRef.current = false
       setStatus('error')
     }
-  }, [tune])
+  }, [tune, playRequest])
 
   const powerOff = useCallback(() => {
     playerRef.current?.destroy()
     playerRef.current = null
     screenRef.current?.replaceChildren()
     slotRef.current = null
+    pendingRef.current = null
+    poweringRef.current = false
+    requestRef.current = false
+    setRequest(false)
     setSlot(null)
     setStatus('off')
   }, [])
@@ -210,11 +253,29 @@ export function Radio() {
 
   useEffect(() => () => playerRef.current?.destroy(), [])
 
+  // "Play on the radio" on a song page
+  useEffect(
+    () =>
+      onSongRequest((songId) => {
+        setBig(true)
+        if (playerRef.current) return playRequest(songId)
+        pendingRef.current = songId
+        powerOn()
+      }),
+    [playRequest, powerOn],
+  )
+
   /** Back to the live broadcast after a pause, or the first tap on a phone */
   function rejoin() {
     setStatus('tuning')
-    tune()
+    // a paused request carries on where it stopped; the station catches up with the clock
+    if (!requestRef.current) tune()
     playerRef.current?.playVideo()
+  }
+
+  function backToStation() {
+    setStatus('tuning')
+    tune()
   }
 
   const on = status !== 'off'
@@ -236,7 +297,7 @@ export function Radio() {
 
   const track = slot?.track
   const entry = track?.entry
-  const upNext = slot && count > 1 ? slotAt(tracks, slot.endsAt).track.entry : null
+  const upNext = slot && count > 1 && !request ? slotAt(tracks, slot.endsAt).track.entry : null
   const needle = slot && count > 1 ? slot.position / (count - 1) : 0.5
   const frequency = (88 + needle * 20).toFixed(1)
 
@@ -301,7 +362,9 @@ export function Radio() {
           <div className="radio__now" aria-live="polite">
             {entry ? (
               <>
-                <span className="radio__live">{t('radioLive')}</span>
+                <span className={`radio__live${request ? ' radio__live--request' : ''}`}>
+                  {request ? t('radioRequest') : t('radioLive')}
+                </span>
                 <a className="radio__song" href={href.song(entry.song.id)}>
                   {txt(entry.song.title, lang)}
                 </a>
@@ -360,6 +423,12 @@ export function Radio() {
               />
             </label>
           </div>
+
+          {request && (
+            <button type="button" className="radio__back" onClick={backToStation}>
+              {t('radioRejoin')}
+            </button>
+          )}
 
           {upNext && (
             <p className="radio__next">
