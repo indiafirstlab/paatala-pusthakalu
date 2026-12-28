@@ -37,6 +37,15 @@ const CHANNELS = [
   'MadhuraAudio',
   'volgavideos',
   'TipsTelugu',
+  // older films: the companies holding the rights to 80s and 90s Telugu films
+  'iDreamIlayarajaMusic',
+  'iDreamMusic',
+  'VegaMusicOfficial',
+  'LahariMusicIndia',
+  'iDreamFilmNagar',
+  'telugufilmnagar',
+  'shalimarcinema',
+  'SriBalajiMovies',
 ]
 
 for (const file of ['.env.local', '.env']) {
@@ -97,7 +106,7 @@ function skeleton(text) {
 
 // Not a song, or not the Telugu version of one
 const NOT_A_SONG =
-  /jukebox|trailer|teaser|making|promo|\bbgm\b|dialogue|scene|comedy|karaoke|instrumental|cover|reaction|launch|event|#shorts|\bshorts\b|status|full movie|remix|\bdj\b|lo-?fi|slowed|reverb|rap version|preview|trivia|performance|celebration|success meet|veduka|version[- ]?0?[2-9]|\bhindi\b|\btamil\b|\bkannada\b|\bmalayalam\b/i
+  /jukebox|trailer|teaser|making|promo|\bbgm\b|dialogue|scene|comedy|karaoke|instrumental|cover|reaction|launch|event|#shorts|\bshorts\b|status|full movie|remix|\bdj\b|lo-?fi|slowed|reverb|rap version|preview|trivia|performance|celebration|success meet|veduka|interview|review|public talk|public response|press meet|pre[- ]?release|funny|games|unplugged|shoot live|version[- ]?0?[2-9]|\bhindi\b|\btamil\b|\bkannada\b|\bmalayalam\b/i
 
 /** Better versions score higher: the film's own video, then lyric videos */
 function quality(title) {
@@ -238,7 +247,16 @@ for (const [id, { video }] of best) radio[id] = { yt: video.id }
 const unchecked = Object.entries(radio).filter(([, v]) => !v.sec)
 for (let i = 0; i < unchecked.length; i += 50) {
   const batch = unchecked.slice(i, i + 50)
-  const { items } = await api('videos', { part: 'contentDetails,status', id: batch.map(([, v]) => v.yt).join(',') })
+  let items
+  try {
+    ;({ items } = await api('videos', { part: 'contentDetails,status', id: batch.map(([, v]) => v.yt).join(',') }))
+  } catch (err) {
+    // out of quota: keep what was checked, and leave the rest for the next run
+    const left = unchecked.slice(i)
+    for (const [id] of left) delete radio[id]
+    console.error(`Stopped checking videos (${err.message}). ${left.length} songs wait for the next run.`)
+    break
+  }
   const found = new Map(items.map((item) => [item.id, item]))
   for (const [id, v] of batch) {
     const item = found.get(v.yt)
