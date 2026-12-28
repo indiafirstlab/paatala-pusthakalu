@@ -20,9 +20,9 @@ const CACHE = path.join(ROOT, '.wiki-cache')
 const OUT = path.join(ROOT, 'public', 'data')
 const FIRST_YEAR = 1980
 /**
- * Films whose year from the yearly lists is wrong, by article title. "List of Telugu films
- * of 2007" links its Yamagola to the article on NTR's 1977 film, whose songs these are; the
- * 2007 film itself is Yamagola Malli Modalayindi.
+ * Films whose year from the yearly lists is wrong, by article title. A film whose real year
+ * is before FIRST_YEAR is left out. "List of Telugu films of 2007" links its Yamagola to the
+ * article on NTR's 1977 film; the 2007 film itself is Yamagola Malli Modalayindi.
  */
 const YEAR_FIXES = { Yamagola: 1977 }
 const LAST_YEAR = new Date().getFullYear()
@@ -428,6 +428,7 @@ async function main() {
     if (seenPages.has(page.title)) continue
     seenPages.add(page.title)
     const year = YEAR_FIXES[page.title] ?? filmYear.get(asked)
+    if (year < FIRST_YEAR) continue
     const section = soundtrackSection(page.text)
     let tracks = parseTrackListings(section)
     if (tracks.length === 0) tracks = parseTrackListings(page.text)
