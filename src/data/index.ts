@@ -92,7 +92,7 @@ export const filmsInDecade = (decade: number) => films.filter((f) => decadeOf(f.
 
 /** What the booklet cost at the bus stand, roughly, in each decade */
 export const priceFor = (year: number) =>
-  ({ 1980: '1-00', 1990: '2-00', 2000: '5-00', 2010: '10-00', 2020: '20-00' })[decadeOf(year)] ?? '2-00'
+  ({ 1970: '0-75', 1980: '1-00', 1990: '2-00', 2000: '5-00', 2010: '10-00', 2020: '20-00' })[decadeOf(year)] ?? '2-00'
 
 /** The first song starts on page 3, after the cover and the contents page */
 export const pageOf = (index: number) => index + 3
