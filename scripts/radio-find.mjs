@@ -108,6 +108,14 @@ function quality(title) {
   return 0
 }
 
+/** Whether a video title names both the film and the song, as whole words */
+function namesBoth(videoKey, filmKey, songKey) {
+  if (!filmKey.trim() || !videoKey.includes(filmKey)) return false
+  // a title song shares the film's name, so the name has to be there twice
+  if (songKey === filmKey) return videoKey.split(filmKey).length > 2
+  return videoKey.replace(filmKey, ' ').includes(songKey)
+}
+
 /* ---- 1. The labels' upload lists ---- */
 
 async function uploads(handle) {
@@ -169,12 +177,11 @@ for (const [filmKey, sameName] of filmsBySkeleton) {
       sameName.length === 1 ? sameName[0] : sameName.find((f) => video.year.includes(String(f.year)) || video.title.includes(String(f.year)))
     if (!film) continue
     // the longest song name that fits, so "Manasa" doesn't take "Manasa O Manasa"'s video
-    const rest = video.key.replace(filmKey, ' ')
     let song = null
     for (const s of film.songs) {
       const k = skeleton(s.title.en)
       if (s.singers.length === 0) continue // a background-score track, not a song
-      if (k.trim().length >= 3 && (rest.includes(k) || (k === filmKey && video.key.split(filmKey).length > 2)))
+      if (k.trim().length >= 3 && namesBoth(video.key, filmKey, k))
         if (!song || k.length > skeleton(song.title.en).length) song = s
     }
     compared++
@@ -203,7 +210,14 @@ if (searchLimit > 0) {
         100,
       )
       const hit = items[0]
-      if (hit && !NOT_A_SONG.test(hit.snippet.title) && !isRejected(song.id, hit.id.videoId)) best.set(song.id, { video: { id: hit.id.videoId, title: hit.snippet.title }, score: 0 })
+      // YouTube's top result is often another song from the same film: take it only when it names both
+      const title = hit?.snippet.title ?? ''
+      if (
+        hit &&
+        !NOT_A_SONG.test(title) &&
+        namesBoth(skeleton(title), skeleton(film.title.en), skeleton(song.title.en)) &&
+        !isRejected(song.id, hit.id.videoId)
+      ) best.set(song.id, { video: { id: hit.id.videoId, title }, score: 0 })
     } catch (err) {
       console.error(`Search stopped: ${err.message}`)
       break
