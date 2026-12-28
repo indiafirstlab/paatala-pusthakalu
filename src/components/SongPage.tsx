@@ -16,6 +16,7 @@ import { Cassette, CassetteCard } from "./Cassette";
 import { currentPageUrl, githubIssueUrl } from "../config";
 import { NotFound } from "./NotFound";
 import { RunningHead } from "./PageParts";
+import { requestSong, useRadioTrack } from "../data/radio";
 import { SubmitLyrics } from "./SubmitLyrics";
 
 type LyricsState =
@@ -84,6 +85,7 @@ export function SongPage({ id }: { id: string }) {
   const { lang, t } = useLang();
   const entry = getSong(id);
   const lyrics = useLyrics(id, lang);
+  const onRadio = useRadioTrack(id);
   if (!entry) return <NotFound />;
 
   const { song, film, index } = entry;
@@ -154,6 +156,12 @@ export function SongPage({ id }: { id: string }) {
             {t("detailsWrong")}
           </a>
         </p>
+
+        {onRadio && (
+          <button type="button" className="radio-request" onClick={() => requestSong(song.id)}>
+            <span aria-hidden="true">📻</span> {t("radioPlaySong")}
+          </button>
+        )}
 
         <p className="song-links">
           <a href={links.youtube} target="_blank" rel="noreferrer">

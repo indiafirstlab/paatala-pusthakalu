@@ -2635,3 +2635,447 @@ button.stamp:hover {
 .report-line + .song-links {
   margin-top: 0;
 }
+
+/* ---------- Paatala Radio: a transistor set left on the counter, playing all day ---------- */
+
+.radio-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  font: inherit;
+  color: var(--paper-page);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.12), transparent 45%),
+    repeating-linear-gradient(95deg, #8a5a2b 0 3px, #7a4e24 3px 7px, #94622f 7px 9px);
+  border: 2px solid #3d2612;
+  border-radius: 12px;
+  box-shadow: 4px 5px 0 rgb(35 31 32 / 0.35);
+  cursor: pointer;
+  rotate: -1.5deg;
+}
+
+.radio-dock:hover {
+  rotate: 0deg;
+}
+
+.radio-dock__set {
+  position: relative;
+  width: 48px;
+  height: 34px;
+  border-radius: 5px;
+  background: var(--paper-page);
+  box-shadow: inset 0 0 0 2px #3d2612;
+}
+
+.radio-dock__grille {
+  position: absolute;
+  inset: 5px 22px 5px 5px;
+  background: radial-gradient(circle, #3d2612 1.2px, transparent 1.6px) 0 0 / 5px 5px;
+}
+
+.radio-dock__dial {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d9d9d9, #5b5b5b);
+  box-shadow: 0 0 0 1.5px #3d2612;
+}
+
+.radio-dock__dial::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: 0;
+  width: 13px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--magenta);
+}
+
+.radio-dock__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.radio-dock__text strong {
+  font-family: var(--display);
+  font-weight: normal;
+  font-size: 1.05rem;
+  color: var(--yellow);
+  text-shadow: 1px 1px 0 #3d2612;
+}
+
+.radio-dock__text span {
+  font-size: 0.8rem;
+}
+
+.radio {
+  --case: #8a5a2b;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  width: 330px;
+  padding: 10px 12px 12px;
+  color: var(--paper-page);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.14), transparent 40%),
+    repeating-linear-gradient(95deg, var(--case) 0 3px, #7a4e24 3px 7px, #94622f 7px 9px);
+  border: 2px solid #3d2612;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 0.08),
+    6px 7px 0 rgb(35 31 32 / 0.35);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.radio__handle {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 120px;
+  height: 18px;
+  translate: -50% 0;
+  border: 5px solid #3d2612;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+}
+
+.radio__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.radio__lamp {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #5a1d1d;
+  box-shadow: inset 0 0 0 1px #2a0d0d;
+}
+
+.radio__lamp--lit {
+  background: #ff3b3b;
+  box-shadow: 0 0 8px 2px rgb(255 59 59 / 0.7);
+}
+
+.radio__brand {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  color: var(--yellow);
+  text-shadow: 1px 1px 0 #3d2612;
+  white-space: nowrap;
+}
+
+.radio__band {
+  margin-right: auto;
+  padding: 0 5px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #3d2612;
+  background: var(--paper-page);
+  border-radius: 3px;
+}
+
+.radio__knob {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #231f20;
+  background: radial-gradient(circle at 35% 30%, #f1f1f1, #8d8d8d 70%, #5b5b5b);
+  border: 2px solid #3d2612;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.radio__knob--power {
+  color: #b3002f;
+}
+
+.radio__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* the window: YouTube needs its player at least 200 × 200 and in view */
+.radio__screen-wrap {
+  position: relative;
+  height: 200px;
+  min-width: 200px;
+  overflow: hidden;
+  background: #111;
+  border: 3px solid #3d2612;
+  border-radius: 10px;
+  box-shadow: inset 0 0 18px rgb(0 0 0 / 0.8);
+}
+
+.radio__screen,
+.radio__screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.radio__static,
+.radio__tap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  color: var(--paper-page);
+  background:
+    var(--noise),
+    rgb(17 17 17 / 0.85);
+}
+
+.radio__static button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.radio__tap {
+  width: 100%;
+  font: inherit;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  color: var(--yellow);
+  border: 0;
+  cursor: pointer;
+}
+
+.radio__face {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: var(--paper-page) var(--noise);
+  border: 2px solid #3d2612;
+  border-radius: 8px;
+}
+
+.radio__dial {
+  position: relative;
+  height: 24px;
+  background: linear-gradient(#fff3a6, #ffe600);
+  border: 1px solid #3d2612;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.radio__scale {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.65rem;
+  font-weight: bold;
+  line-height: 24px;
+  background: repeating-linear-gradient(90deg, #3d2612 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat;
+}
+
+.radio__needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #d10000;
+  box-shadow: 0 0 3px rgb(209 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .radio__needle {
+    transition: left 1.2s ease-in-out;
+  }
+}
+
+.radio__now {
+  display: flex;
+  flex-direction: column;
+  min-height: 3.2em;
+}
+
+.radio__live {
+  align-self: flex-start;
+  padding: 0 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: var(--magenta);
+  border-radius: 2px;
+}
+
+.radio__song {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.radio__song:hover,
+.radio__film a:hover {
+  color: var(--magenta);
+}
+
+.radio__film a {
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.radio__credits,
+.radio__next {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.radio__next {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-top: 1px dashed rgb(35 31 32 / 0.35);
+  padding-top: 4px;
+}
+
+.radio__counter {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.radio__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radio__mute {
+  padding: 0 4px;
+  font-size: 1rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.radio__volume {
+  flex: 1;
+  display: flex;
+}
+
+.radio__volume input {
+  width: 100%;
+  accent-color: var(--magenta);
+}
+
+.radio__grille {
+  height: 38px;
+  margin-top: 10px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle, #3d2612 2px, transparent 2.6px) 0 0 / 9px 9px,
+    var(--paper);
+  box-shadow: inset 0 0 0 2px #3d2612;
+}
+
+/* small: only the window and the knobs, still big enough for the player */
+.radio--small {
+  width: 226px;
+}
+
+.radio--small .radio__face,
+.radio--small .radio__grille,
+.radio--small .radio__band {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .radio:not(.radio--small) {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+  }
+
+  .radio:not(.radio--small) .radio__grille {
+    display: none;
+  }
+
+  .radio-dock {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+.radio__live--request {
+  background: var(--cyan);
+}
+
+.radio__back {
+  align-self: flex-start;
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--paper-page);
+  background: #3d2612;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.radio__back:hover {
+  background: var(--magenta);
+}
+
+/* on a song page: send this song to the radio */
+.radio-request {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 1rem;
+  padding: 6px 16px;
+  font: inherit;
+  font-family: var(--display);
+  color: var(--yellow);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.12), transparent 45%),
+    repeating-linear-gradient(95deg, #8a5a2b 0 3px, #7a4e24 3px 7px, #94622f 7px 9px);
+  border: 2px solid #3d2612;
+  border-radius: 10px;
+  box-shadow: 3px 4px 0 rgb(35 31 32 / 0.35);
+  text-shadow: 1px 1px 0 #3d2612;
+  cursor: pointer;
+}
+
+.radio-request:hover {
+  color: #fff;
+}

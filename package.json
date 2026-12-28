@@ -19,7 +19,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "import:wikipedia": "node scripts/import-wikipedia.mjs",
-    "lyrics:todo": "node scripts/lyrics-todo.mjs"
+    "lyrics:todo": "node scripts/lyrics-todo.mjs",
+    "radio:find": "node scripts/radio-find.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
